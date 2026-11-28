@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Mora Media</title>
+<meta name="description" content="Mora Media - all my accounts in one place.">
+<meta name="theme-color" content="#000000">
+<link rel="icon" href="https://cdn.imagetourls.com/uploads/tyImg/DFEjvs2X.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#000000;
+  --panel:#0a0000;
+  --line:#2a0606;
+  --red:#ff1f2d;
+  --red-deep:#b3000f;
+  --text:#f4f4f4;
+  --muted:#8c8c8c;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{background:var(--bg);color:var(--text);font-family:'Cairo',system-ui,sans-serif;min-height:100%}
+body{
+  padding:env(safe-area-inset-top,0px) 0 env(safe-area-inset-bottom,0px);
+  -webkit-font-smoothing:antialiased;
+}
+a{color:inherit;text-decoration:none}
+:focus-visible{outline:2px solid var(--red);outline-offset:3px}
+
+/* ---------- Loader ---------- */
+#loader{
+  position:fixed;inset:0;z-index:100;background:#000;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:22px;
+  transition:opacity .7s ease,visibility .7s ease;
+}
+#loader.done{opacity:0;visibility:hidden}
+.ld-logo{
+  width:112px;height:112px;border-radius:50%;object-fit:cover;
+  border:2px solid var(--red);
+  box-shadow:0 0 0 6px #000,0 0 0 7px var(--red-deep),0 0 50px rgba(255,31,45,.45);
+  animation:pulse 1.6s ease-in-out infinite;
+}
+@keyframes pulse{50%{box-shadow:0 0 0 6px #000,0 0 0 7px var(--red),0 0 80px rgba(255,31,45,.75)}}
+.ld-name{font-size:1.5rem;font-weight:900;letter-spacing:.04em}
+.ld-bar{width:min(280px,70vw);height:6px;border-radius:99px;background:#1a0000;overflow:hidden;position:relative}
+.ld-fill{
+  height:100%;width:0%;border-radius:99px;
+  background:linear-gradient(90deg,var(--red-deep),var(--red));
+  box-shadow:0 0 16px var(--red);
+  position:relative;
+}
+.ld-fill::after{
+  content:"";position:absolute;inset:0;
+  background:linear-gradient(90deg,transparent,rgba(255,255,255,.55),transparent);
+  transform:translateX(-100%);animation:shine 1s linear infinite;
+}
+@keyframes shine{to{transform:translateX(100%)}}
+.ld-pct{font-size:.95rem;font-weight:600;color:var(--muted);font-variant-numeric:tabular-nums}
+
+/* ---------- Page ---------- */
+main{
+  width:min(560px,100%);margin:0 auto;padding:48px 20px 28px;
+  opacity:0;transform:translateY(10px);
+  transition:opacity .8s ease .15s,transform .8s ease .15s;
+}
+body.ready main{opacity:1;transform:none}
+
+header{text-align:center;margin-bottom:34px}
+.logo{
+  width:128px;height:128px;border-radius:50%;object-fit:cover;display:block;margin:0 auto 18px;
+  border:2px solid var(--red);
+  box-shadow:0 0 0 7px #000,0 0 0 8px var(--red-deep),0 0 60px rgba(255,31,45,.35);
+}
+h1{font-size:2.4rem;font-weight:900;line-height:1.1}
+h1 span{color:var(--red)}
+.tag{margin-top:8px;color:var(--muted);font-size:1rem}
+
+.links{display:flex;flex-direction:column;gap:12px;list-style:none}
+.row{
+  display:flex;align-items:center;gap:14px;
+  background:var(--panel);border:1px solid var(--line);border-left:4px solid var(--red);
+  border-radius:12px;padding:14px 16px;
+  transition:background .2s ease,border-color .2s ease,box-shadow .2s ease;
+}
+a.row:hover,a.row:focus-visible{background:#1a0003;border-color:var(--red);box-shadow:0 0 24px rgba(255,31,45,.25)}
+.ico{
+  flex:none;width:46px;height:46px;border-radius:10px;
+  display:grid;place-items:center;font-size:1.4rem;
+  background:#160003;border:1px solid var(--line);
+}
+.txt{flex:1;min-width:0}
+.txt b{display:block;font-weight:700;font-size:1.05rem}
+.txt small{display:block;color:var(--muted);font-size:.88rem;overflow-wrap:anywhere}
+.go{flex:none;color:var(--red);font-weight:700;font-size:.9rem}
+.copy{
+  flex:none;font:inherit;font-weight:700;font-size:.85rem;cursor:pointer;
+  color:var(--red);background:transparent;border:1px solid var(--red);
+  border-radius:8px;padding:6px 14px;transition:background .2s,color .2s;
+}
+.copy:hover,.copy.ok{background:var(--red);color:#000}
+
+footer{margin-top:38px;text-align:center;color:var(--muted);font-size:.9rem;padding-top:20px;border-top:1px solid var(--line)}
+footer span{color:var(--red)}
+
+@media (prefers-reduced-motion:reduce){
+  .ld-logo,.ld-fill::after{animation:none}
+  main{transition:none}
+}
+@media (max-width:380px){
+  h1{font-size:2rem}
+  .row{padding:12px}
+}
+</style>
+</head>
+<body>
+
+<div id="loader" role="status" aria-label="Loading">
+  <img class="ld-logo" src="https://cdn.imagetourls.com/uploads/tyImg/DFEjvs2X.jpg" alt="">
+  <div class="ld-name">Mora Media</div>
+  <div class="ld-bar"><div class="ld-fill" id="fill"></div></div>
+  <div class="ld-pct" id="pct">0%</div>
+</div>
+
+<main>
+  <header>
+    <img class="logo" src="https://cdn.imagetourls.com/uploads/tyImg/DFEjvs2X.jpg" alt="Mora Media logo">
+    <h1>Mora <span>Media</span></h1>
+    <p class="tag">All my accounts in one place</p>
+  </header>
+
+  <ul class="links">
+    <li><a class="row" href="https://youtube.com/@moraff.1" target="_blank" rel="noopener">
+      <span class="ico">&#x25B6;&#xFE0F;</span>
+      <span class="txt"><b>YouTube</b><small>@moraff.1</small></span>
+      <span class="go">Open</span>
+    </a></li>
+
+    <li><a class="row" href="https://www.tiktok.com/@moraff.1" target="_blank" rel="noopener">
+      <span class="ico">&#x1F3B5;</span>
+      <span class="txt"><b>TikTok</b><small>@moraff.1</small></span>
+      <span class="go">Open</span>
+    </a></li>
+
+    <li><a class="row" href="https://headff.opik.net" target="_blank" rel="noopener">
+      <span class="ico">&#x1F310;</span>
+      <span class="txt"><b>Website</b><small>headff.opik.net</small></span>
+      <span class="go">Visit</span>
+    </a></li>
+
+    <li><a class="row" href="https://discord.gg/Hp8cqWsJ" target="_blank" rel="noopener">
+      <span class="ico">&#x1F4AC;</span>
+      <span class="txt"><b>Discord</b><small>Join the server</small></span>
+      <span class="go">Join</span>
+    </a></li>
+
+    <li><div class="row">
+      <span class="ico">&#x1F525;</span>
+      <span class="txt"><b>Free Fire</b><small>ID: 13717318058</small></span>
+      <button class="copy" data-copy="13717318058" type="button">Copy</button>
+    </div></li>
+
+    <li><div class="row">
+      <span class="ico">&#x26CF;&#xFE0F;</span>
+      <span class="txt"><b>Minecraft</b><small>MoraTube7</small></span>
+      <button class="copy" data-copy="MoraTube7" type="button">Copy</button>
+    </div></li>
+
+    <li><a class="row" href="mailto:omar.more072@gmail.com">
+      <span class="ico">&#x2709;&#xFE0F;</span>
+      <span class="txt"><b>Contact &amp; Ads</b><small>omar.more072@gmail.com</small></span>
+      <span class="go">Email</span>
+    </a></li>
+  </ul>
+
+  <footer>&copy; 2027 <span>Mora Media</span>. All rights reserved.</footer>
+</main>
+
+<script>
+(function(){
+  var fill=document.getElementById('fill'),
+      pct=document.getElementById('pct'),
+      loader=document.getElementById('loader'),
+      reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches,
+      DURATION=reduce?600:2600,
+      start=null;
+
+  function ease(t){return t<.5?2*t*t:1-Math.pow(-2*t+2,2)/2}
+
+  function finish(){
+    loader.classList.add('done');
+    document.body.classList.add('ready');
+    setTimeout(function(){loader.style.display='none'},800);
+  }
+
+  function step(ts){
+    if(start===null)start=ts;
+    var t=Math.min((ts-start)/DURATION,1),
+        v=Math.round(ease(t)*100);
+    fill.style.width=v+'%';
+    pct.textContent=v+'%';
+    if(t<1){requestAnimationFrame(step)}else{setTimeout(finish,250)}
+  }
+  requestAnimationFrame(step);
+
+  /* Copy buttons */
+  document.querySelectorAll('.copy').forEach(function(btn){
+    btn.addEventListener('click',function(){
+      var val=btn.getAttribute('data-copy');
+      function done(){
+        btn.textContent='Copied';btn.classList.add('ok');
+        setTimeout(function(){btn.textContent='Copy';btn.classList.remove('ok')},1600);
+      }
+      if(navigator.clipboard&&navigator.clipboard.writeText){
+        navigator.clipboard.writeText(val).then(done,fallback);
+      }else{fallback()}
+      function fallback(){
+        var ta=document.createElement('textarea');
+        ta.value=val;ta.style.position='fixed';ta.style.opacity='0';
+        document.body.appendChild(ta);ta.select();
+        try{document.execCommand('copy')}catch(e){}
+        document.body.removeChild(ta);done();
+      }
+    });
+  });
+})();
+</script>
+</body>
+</html>
